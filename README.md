@@ -61,3 +61,5 @@ Unit tests use mocked provider responses, including failure cases. Passing them 
 ## Licensing / acknowledgements
 
 This adapter uses the public OpenBus Stride API by The Public Knowledge Workshop and publicly documented BusNearby request semantics from [Shmuelmb/busnearby-mcp](https://github.com/Shmuelmb/busnearby-mcp). It does not guarantee provider availability or contain official affiliation with Israeli transit operators.
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)

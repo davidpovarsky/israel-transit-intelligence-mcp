@@ -1,0 +1,16 @@
+path	category	comparison	object	mode	bytes
+.github/workflows/tag-v1.3.0.yml	בנייה וכלים	אין מקור להשוואה	589b63afce86e85d07656e37d0660d38bbf4b0a1	100644	1328
+.github/workflows/verify.yml	בנייה וכלים	אין מקור להשוואה	0be64a4db2eae8632062b173878eef35486fb82e	100644	1416
+LICENSE	אחר	אין מקור להשוואה	0920561899cc37af2eee566ce292c2a9afc3c566	100644	1104
+README.md	תיעוד וראיות	אין מקור להשוואה	60e3bb9ca5410eaf9bdd626293814218d141d7b8	100644	5339
+bin/israel-transit-mcp.mjs	מימוש נוסף	אין מקור להשוואה	704ac3809ea7c599b929951c117054dfc66f19ec	100644	933
+package.json	בנייה וכלים	אין מקור להשוואה	57b3d4202dca436b1169192cea4e031a3e1e2508	100644	536
+scripts/source-smoke.mjs	בנייה וכלים	אין מקור להשוואה	4abc5c525b46b98cf782768fe8659281fbfd9de3	100644	2938
+server/busnearby-server.mjs	שירותים וגישור	אין מקור להשוואה	b7ae5d95873ec593a7220d932585907c1929e5f7	100644	15419
+server/live-server.mjs	שירותים וגישור	אין מקור להשוואה	691b96dc52fb01f9d00db0938e5fd4a26d439bb2	100644	13952
+server/openbus-server.mjs	שירותים וגישור	אין מקור להשוואה	e92818921844e42000937ca01912a9275fa56fde	100644	13766
+test/busnearby-server.test.mjs	בדיקות	אין מקור להשוואה	82bbee53b96328740c603bbdad99c0bb75465a76	100644	4422
+test/live-server.test.mjs	בדיקות	אין מקור להשוואה	96f0f45f6d5832a42c10b2c271c72f2abb4bf21f	100644	4147
+test/openbus-server.test.mjs	בדיקות	אין מקור להשוואה	cd06fe164b9f534c158423f869a4bc9aa216e539	100644	4898
+test/package.test.mjs	בדיקות	אין מקור להשוואה	9aeb33e94bd03e1e8344dd9a3d6a12e5aa6cb90c	100644	950
+test/quality-fallback.test.mjs	בדיקות	אין מקור להשוואה	9d79cac347f63fe09918321de60e28c0af47414f	100644	4647

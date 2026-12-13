@@ -1,0 +1,22 @@
+israel-transit-intelligence-mcp @ 9ec7abd87c4eb7f2afdfd525c0c71893ff72b719
+.github/
+  workflows/
+    tag-v1.3.0.yml
+    verify.yml
+bin/
+  israel-transit-mcp.mjs
+scripts/
+  source-smoke.mjs
+server/
+  busnearby-server.mjs
+  live-server.mjs
+  openbus-server.mjs
+test/
+  busnearby-server.test.mjs
+  live-server.test.mjs
+  openbus-server.test.mjs
+  package.test.mjs
+  quality-fallback.test.mjs
+LICENSE
+package.json
+README.md
