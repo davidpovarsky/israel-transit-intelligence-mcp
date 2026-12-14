@@ -7,6 +7,7 @@
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { readLimitedText } from './http-body.mjs';
 
 export const SERVER_NAME = 'israel-curlbus-fallback';
 export const VERSION = '1.3.0';
@@ -68,14 +69,6 @@ function normalizeCode(code) {
   const clean = String(code).trim();
   return /^\d{1,8}$/.test(clean) ? clean : null;
 }
-async function readLimitedText(response, maxBytes=160000) {
-  const declaredSize = Number(response.headers?.get?.('content-length'));
-  if (Number.isFinite(declaredSize) && declaredSize > maxBytes) throw new Error('Provider payload too large');
-  const body = await response.text();
-  if (Buffer.byteLength(body, 'utf8') > maxBytes) throw new Error('Provider payload too large');
-  return body;
-}
-
 export async function getCurlbusArrivals(args, fetchFn=globalThis.fetch, nowFn=()=>new Date()) {
   const stopCode = normalizeCode(args?.stop_code);
   if (!stopCode) return toolError('Invalid public stop code; expected 1-8 numeric digits. Do not use line number, street name, or GTFS route ID.');
@@ -85,7 +78,7 @@ export async function getCurlbusArrivals(args, fetchFn=globalThis.fetch, nowFn=(
     const response = await fetchFn(url, {method:'GET', headers: {'Accept':'application/json','User-Agent':'IsraelTransitIntelligence/1.0'}, signal:controller.signal, redirect:'error'});
     const readAt=nowFn().toISOString();
     if (!response.ok) return toolError('Curlbus HTTP error', {provider:'Curlbus', url, http_status:response.status, retrieved_at:readAt});
-    const text = await readLimitedText(response);
+    const text = await readLimitedText(response, 160000, 'Provider payload too large');
     let data;
     try {data=JSON.parse(text);} catch {return toolError('Provider returned non-JSON response', {provider:'Curlbus', url, retrieved_at:readAt});}
     if (!data || typeof data !== 'object' || Array.isArray(data)) return toolError('Provider returned unexpected JSON structure', {provider:'Curlbus', url, retrieved_at:readAt});
@@ -179,7 +172,7 @@ export async function getRailServiceUpdates(fetchFn=globalThis.fetch,nowFn=()=>n
     if(!response.ok) return toolError('OFFICIAL_RAIL_NOTICES_UNAVAILABLE',{
       source:RAIL_UPDATES_URL,http_status:response.status,retrieved_at:retrievedAt,
       message:'Official updates webpage could not be read. No claim about current rail disruptions can be made.'});
-    const body=await readLimitedText(response,1100000);
+    const body=await readLimitedText(response,1100000,'Provider payload too large');
     const notices=parseOfficialRailUpdates(body);
     if(notices.length===0) return toolError('OFFICIAL_RAIL_NOTICES_UNAVAILABLE',{
       source:RAIL_UPDATES_URL,retrieved_at:retrievedAt,

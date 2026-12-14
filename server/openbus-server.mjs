@@ -4,6 +4,7 @@
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { readLimitedText } from './http-body.mjs';
 
 const BASE = 'https://open-bus-stride-api.hasadna.org.il';
 const MAX_LIVE_AGE_MS = 7 * 60_000;
@@ -128,9 +129,7 @@ async function apiRequest(url,fetchFn){
   try{
     const response=await fetchFn(url.toString(),{headers:{Accept:'application/json'},signal:ctrl.signal,redirect:'error'});
     if(!response.ok) throw new Error(`OpenBus HTTP ${response.status}`);
-    if(Number(response.headers?.get?.('content-length'))>1_800_000)throw new Error('Response too large');
-    const body=await response.text();
-    if(Buffer.byteLength(body,'utf8')>1_800_000)throw new Error('Response too large');
+    const body=await readLimitedText(response,1_800_000);
     const data=JSON.parse(body);
     if(!Array.isArray(data))throw new Error('OpenBus response was not an array');
     return data;

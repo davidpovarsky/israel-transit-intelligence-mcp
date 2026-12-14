@@ -12,6 +12,7 @@
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { readLimitedText } from './http-body.mjs';
 
 const BASE_URL = 'https://api.busnearby.co.il';
 const NOMINATIM_BASE = 'https://nominatim.openstreetmap.org/search';
@@ -141,10 +142,7 @@ async function getJSON(endpoint, params, fetchFn, nowFn) {
       // No automatic retries on 403: provider access restrictions must be respected.
       throw error;
     }
-    const length=Number(res.headers?.get?.('content-length'));
-    if(Number.isFinite(length)&&length>950000) throw new Error('Response too large');
-    const raw=await res.text();
-    if(Buffer.byteLength(raw,'utf8')>950000) throw new Error('Response too large');
+    const raw=await readLimitedText(res,950000);
     let parsed;
     try {parsed=JSON.parse(raw);} catch {throw new Error('BusNearby returned invalid JSON');}
     if(parsed===null || typeof parsed!=='object') throw new Error('BusNearby returned unexpected response type');
@@ -173,9 +171,7 @@ async function nominatimGeocode(args,fetchFn,nowFn){
       signal:controller.signal,redirect:'error'
     });
     if(!response.ok)throw new Error(`Nominatim HTTP ${response.status}`);
-    if(Number(response.headers?.get?.('content-length'))>35000)throw new Error('Nominatim response too large');
-    const raw=await response.text();
-    if(Buffer.byteLength(raw,'utf8')>35000)throw new Error('Nominatim response too large');
+    const raw=await readLimitedText(response,35000,'Nominatim response too large');
     const parsed=JSON.parse(raw);
     if(!Array.isArray(parsed))throw new Error('Unexpected Nominatim response type');
     const rows=parsed.slice(0,3).flatMap(x=>{
